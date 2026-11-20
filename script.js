@@ -160,3 +160,21 @@ containerList.addEventListener("change", (event) => {
     }
   }
 });
+
+function generateUniqueId() {
+  let uniqueId = Math.floor(Math.random() * 1000 + 1);
+
+  let existingIdCheck = containers.some((container) => {
+    return uniqueId === container.containerId;
+  });
+
+  while (existingIdCheck) {
+    uniqueId = Math.floor(Math.random() * 1000 + 1);
+
+    existingIdCheck = containers.some((container) => {
+      return uniqueId === container.containerId;
+    });
+  }
+
+  return uniqueId;
+}
