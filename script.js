@@ -178,3 +178,30 @@ function generateUniqueId() {
 
   return uniqueId;
 }
+
+//Handle add new container button
+containerList.addEventListener("click", (event) => {
+  if (event.target.classList.contains("add-container-btn")) {
+    const articleElement = event.target.parentElement.parentElement;
+
+    const articleElementId = Number(
+      articleElement.getAttribute("data-container-id"),
+    );
+
+    const commonContainer = containers.find((container) => {
+      return container.containerId === articleElementId;
+    });
+
+    if (commonContainer) {
+      const newContainer = {};
+      newContainer.containerId = generateUniqueId();
+      newContainer.spiceId = commonContainer.spiceId;
+      newContainer.brand = commonContainer.brand;
+      newContainer.amount = "full";
+      newContainer.firstReminderHandled = false;
+
+      containers.push(newContainer);
+      renderContainerList(containers);
+    }
+  }
+});
