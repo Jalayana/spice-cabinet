@@ -1,6 +1,6 @@
 const spices = [{ name: "Paprika", spiceId: 1 }];
 
-const containers = [
+let containers = [
   {
     containerId: 101,
     spiceId: 1,
@@ -203,5 +203,18 @@ containerList.addEventListener("click", (event) => {
       containers.push(newContainer);
       renderContainerList(containers);
     }
+  }
+});
+
+containerList.addEventListener("click", (event) => {
+  if (event.target.classList.contains("remove-container-btn")) {
+    let articleElement = event.target.parentElement.parentElement;
+    let containerId = Number(articleElement.getAttribute("data-container-id"));
+
+    containers = containers.filter((container) => {
+      return container.containerId !== containerId;
+    });
+
+    renderContainerList(containers);
   }
 });
