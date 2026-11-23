@@ -69,10 +69,13 @@ function renderContainerList(containers) {
     topRow.append(brandName);
 
     //Build dropdown menu
+
+    const amountSection = document.createElement("div");
+    amountSection.classList.add("amount-section");
     const amountLabel = document.createElement("label");
     amountLabel.setAttribute("for", `amount-${container.containerId}`);
     amountLabel.textContent = "Amount Remaining: ";
-    topRow.append(amountLabel);
+    amountSection.append(amountLabel);
 
     const amountDropDownMenu = document.createElement("select");
     amountDropDownMenu.id = `amount-${container.containerId}`;
@@ -113,9 +116,10 @@ function renderContainerList(containers) {
 
     amountDropDownMenu.append(emptyOption);
 
-    topRow.append(amountDropDownMenu);
+    amountSection.append(amountDropDownMenu);
 
     containerDetails.append(topRow);
+    containerDetails.append(amountSection);
 
     const bottomRow = document.createElement("div");
     bottomRow.classList.add("bottom-row");
@@ -123,15 +127,15 @@ function renderContainerList(containers) {
     const addContainerButton = document.createElement("button");
     addContainerButton.setAttribute("type", "button");
     addContainerButton.classList.add("add-container-btn");
-    addContainerButton.textContent = "+1";
+    addContainerButton.textContent = "+ Add Another";
 
     const removeContainerButton = document.createElement("button");
     removeContainerButton.setAttribute("type", "button");
     removeContainerButton.classList.add("remove-container-btn");
     removeContainerButton.textContent = "Remove";
 
-    bottomRow.append(addContainerButton);
     bottomRow.append(removeContainerButton);
+    bottomRow.append(addContainerButton);
 
     containerDetails.append(bottomRow);
     containerList.append(containerDetails);
