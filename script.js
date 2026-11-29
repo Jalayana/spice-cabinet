@@ -1,4 +1,10 @@
-const spices = [{ name: "Paprika", spiceId: 1 }];
+const spices = [
+  { name: "Paprika", spiceId: 1 },
+  { name: "Salt", spiceId: 2 },
+  { name: "Rosemary", spiceId: 3 },
+  { name: "Garlic Powder", spiceId: 4 },
+  { name: "Smoked Paprika", spiceId: 5 },
+];
 
 let containers = [
   {
@@ -220,5 +226,42 @@ containerList.addEventListener("click", (event) => {
     });
 
     renderContainerList(containers);
+  }
+});
+
+// Handle opening the spice details menu
+const spiceRackElement = document.querySelector(".spice-rack");
+
+spiceRackElement.addEventListener("click", (event) => {
+  const clickedSpice = event.target.closest(".spice-item");
+
+  if (clickedSpice) {
+    const spiceId = Number(clickedSpice.getAttribute("data-spice-id"));
+
+    const selectedSpice = spices.find((spice) => {
+      return spice.spiceId === spiceId;
+    });
+
+    if (selectedSpice) {
+      const matchingSpiceContainers = containers.filter((container) => {
+        return container.spiceId === selectedSpice.spiceId;
+      });
+
+      const spiceDetailsElement = document.querySelector("#spice-details");
+      spiceDetailsElement.removeAttribute("hidden");
+
+      const detailSpiceName = document.querySelector("#detail-spice-name");
+      detailSpiceName.textContent = selectedSpice.name;
+
+      const containerCount = document.querySelector("#container-count");
+
+      if (matchingSpiceContainers.length === 1) {
+        containerCount.textContent = `${matchingSpiceContainers.length} container`;
+      } else {
+        containerCount.textContent = `${matchingSpiceContainers.length} containers`;
+      }
+
+      renderContainerList(matchingSpiceContainers);
+    }
   }
 });
