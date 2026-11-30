@@ -211,21 +211,41 @@ containerList.addEventListener("click", (event) => {
       newContainer.firstReminderHandled = false;
 
       containers.push(newContainer);
-      renderContainerList(containers);
+
+      const matchingSpiceContainers = containers.filter((container) => {
+        return container.spiceId === commonContainer.spiceId;
+      });
+
+      renderContainerList(matchingSpiceContainers);
     }
   }
 });
 
 containerList.addEventListener("click", (event) => {
   if (event.target.classList.contains("remove-container-btn")) {
-    let articleElement = event.target.parentElement.parentElement;
-    let containerId = Number(articleElement.getAttribute("data-container-id"));
+    const articleElement = event.target.parentElement.parentElement;
 
-    containers = containers.filter((container) => {
-      return container.containerId !== containerId;
+    const containerId = Number(
+      articleElement.getAttribute("data-container-id"),
+    );
+
+    const containerToRemove = containers.find((container) => {
+      return container.containerId === containerId;
     });
 
-    renderContainerList(containers);
+    if (containerToRemove) {
+      const matchingSpiceId = containerToRemove.spiceId;
+
+      containers = containers.filter((container) => {
+        return container.containerId !== containerId;
+      });
+
+      const matchingSpiceContainers = containers.filter((container) => {
+        return container.spiceId === matchingSpiceId;
+      });
+
+      renderContainerList(matchingSpiceContainers);
+    }
   }
 });
 
