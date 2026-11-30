@@ -61,6 +61,15 @@ function renderContainerList(containers) {
   //Clear previously rendered containers
   containerList.innerHTML = "";
 
+  //Update container count
+  const containerCount = document.querySelector("#container-count");
+
+  if (containers.length === 1) {
+    containerCount.textContent = `${containers.length} container`;
+  } else {
+    containerCount.textContent = `${containers.length} containers`;
+  }
+
   //Build details for each container
   containers.forEach((container) => {
     const containerDetails = document.createElement("article");
@@ -75,7 +84,6 @@ function renderContainerList(containers) {
     topRow.append(brandName);
 
     //Build dropdown menu
-
     const amountSection = document.createElement("div");
     amountSection.classList.add("amount-section");
     const amountLabel = document.createElement("label");
@@ -146,11 +154,7 @@ function renderContainerList(containers) {
     containerDetails.append(bottomRow);
     containerList.append(containerDetails);
   });
-
-  console.log(containerList);
 }
-
-renderContainerList(containers);
 
 //Handle drop-down menu change
 containerList.addEventListener("change", (event) => {
@@ -272,14 +276,6 @@ spiceRackElement.addEventListener("click", (event) => {
 
       const detailSpiceName = document.querySelector("#detail-spice-name");
       detailSpiceName.textContent = selectedSpice.name;
-
-      const containerCount = document.querySelector("#container-count");
-
-      if (matchingSpiceContainers.length === 1) {
-        containerCount.textContent = `${matchingSpiceContainers.length} container`;
-      } else {
-        containerCount.textContent = `${matchingSpiceContainers.length} containers`;
-      }
 
       renderContainerList(matchingSpiceContainers);
     }
