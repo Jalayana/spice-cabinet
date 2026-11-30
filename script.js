@@ -248,7 +248,7 @@ spiceRackElement.addEventListener("click", (event) => {
       });
 
       const spiceDetailsElement = document.querySelector("#spice-details");
-      spiceDetailsElement.removeAttribute("hidden");
+      spiceDetailsElement.hidden = false;
 
       const detailSpiceName = document.querySelector("#detail-spice-name");
       detailSpiceName.textContent = selectedSpice.name;
@@ -264,4 +264,12 @@ spiceRackElement.addEventListener("click", (event) => {
       renderContainerList(matchingSpiceContainers);
     }
   }
+});
+
+//Handle the details menu close button
+const closeButtonElement = document.querySelector("#close-details-btn");
+
+closeButtonElement.addEventListener("click", () => {
+  const spiceDetailsElement = document.querySelector("#spice-details");
+  spiceDetailsElement.hidden = true;
 });
