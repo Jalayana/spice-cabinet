@@ -52,8 +52,6 @@ function getContainersBySpiceId(spiceId) {
   return matchingContainers;
 }
 
-getContainersBySpiceId(1);
-
 //Generate a container list for the detailed menu
 const containerList = document.querySelector("#container-list");
 
@@ -108,7 +106,14 @@ function renderContainerList(containers) {
     threeQuartersOption.selected = container.amount === "three-quarters";
 
     amountDropDownMenu.append(threeQuartersOption);
+    function getContainersBySpiceId(spiceId) {
+      const matchingContainers = containers.filter(
+        (container) => container.spiceId === spiceId,
+      );
+      return matchingContainers;
+    }
 
+    getContainersBySpiceId(1);
     const halfOption = document.createElement("option");
     halfOption.setAttribute("value", "half");
     halfOption.textContent = "Half";
@@ -216,10 +221,9 @@ containerList.addEventListener("click", (event) => {
 
       containers.push(newContainer);
 
-      const matchingSpiceContainers = containers.filter((container) => {
-        return container.spiceId === commonContainer.spiceId;
-      });
-
+      const matchingSpiceContainers = getContainersBySpiceId(
+        commonContainer.spiceId,
+      );
       renderContainerList(matchingSpiceContainers);
     }
   }
@@ -244,9 +248,7 @@ containerList.addEventListener("click", (event) => {
         return container.containerId !== containerId;
       });
 
-      const matchingSpiceContainers = containers.filter((container) => {
-        return container.spiceId === matchingSpiceId;
-      });
+      const matchingSpiceContainers = getContainersBySpiceId(matchingSpiceId);
 
       renderContainerList(matchingSpiceContainers);
     }
@@ -267,9 +269,9 @@ spiceRackElement.addEventListener("click", (event) => {
     });
 
     if (selectedSpice) {
-      const matchingSpiceContainers = containers.filter((container) => {
-        return container.spiceId === selectedSpice.spiceId;
-      });
+      const matchingSpiceContainers = getContainersBySpiceId(
+        selectedSpice.spiceId,
+      );
 
       const spiceDetailsElement = document.querySelector("#spice-details");
       spiceDetailsElement.hidden = false;
