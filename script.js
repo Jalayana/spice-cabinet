@@ -4,7 +4,13 @@ const spices = [
   { name: "Rosemary", spiceId: 3 },
   { name: "Garlic Powder", spiceId: 4 },
   { name: "Smoked Paprika", spiceId: 5 },
-  { name: "Oregano", spiceId: 6 },
+  { name: "Pepper", spiceId: 7 },
+  { name: "Cumin", spiceId: 8 },
+  { name: "Adobo", spiceId: 9 },
+  { name: "Italian Seasonings", spiceId: 10 },
+  { name: "Seasoning Salt", spiceId: 11 },
+  { name: "Onion Powder", spiceId: 12 },
+  { name: "Lemon Pepper", spiceId: 13 },
 ];
 
 let containers = [
@@ -286,7 +292,7 @@ closeButtonElement.addEventListener("click", () => {
   spiceDetailsElement.hidden = true;
 });
 
-//Generate spice rack
+// Generate spice rack
 const spiceRack = document.querySelector(".spice-rack");
 
 spiceRack.innerHTML = "";
@@ -300,3 +306,44 @@ for (let i = 0; i < numberOfShelves; i++) {
 
   spiceRack.append(shelfElement);
 }
+
+// Build spice button and assign them to shelves
+const shelves = spiceRack.querySelectorAll(".shelf");
+
+spices.forEach((spice, index) => {
+  const spiceButton = document.createElement("button");
+  spiceButton.classList.add("spice-item");
+  spiceButton.setAttribute("type", "button");
+  spiceButton.setAttribute("data-spice-id", spice.spiceId);
+
+  const spiceJar = document.createElement("span");
+  spiceJar.classList.add("spice-jar");
+
+  const jarLid = document.createElement("span");
+  jarLid.classList.add("jar-lid");
+  spiceJar.append(jarLid);
+
+  const jarBody = document.createElement("span");
+  jarBody.classList.add("jar-body");
+  const spiceContents = document.createElement("span");
+  spiceContents.classList.add("spice-contents");
+  jarBody.append(spiceContents);
+  const jarLabel = document.createElement("span");
+  jarLabel.classList.add("jar-label");
+  jarLabel.textContent = spice.name;
+  jarBody.append(jarLabel);
+
+  spiceJar.append(jarBody);
+
+  spiceButton.append(spiceJar);
+
+  const spiceName = document.createElement("span");
+  spiceName.classList.add("spice-name");
+  spiceName.textContent = spice.name;
+
+  spiceButton.append(spiceName);
+
+  const assignedShelf = Math.floor(index / shelfCapacity);
+
+  shelves[assignedShelf].append(spiceButton);
+});
