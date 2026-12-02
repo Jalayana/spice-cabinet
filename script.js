@@ -4,6 +4,7 @@ const spices = [
   { name: "Rosemary", spiceId: 3 },
   { name: "Garlic Powder", spiceId: 4 },
   { name: "Smoked Paprika", spiceId: 5 },
+  { name: "Oregano", spiceId: 6 },
 ];
 
 let containers = [
@@ -44,7 +45,7 @@ let containers = [
   },
 ];
 
-//Gets all containers associated with the target spice ID
+//Get all containers associated with the target spice ID
 function getContainersBySpiceId(spiceId) {
   const matchingContainers = containers.filter(
     (container) => container.spiceId === spiceId,
@@ -52,9 +53,9 @@ function getContainersBySpiceId(spiceId) {
   return matchingContainers;
 }
 
-//Generate a container list for the detailed menu
 const containerList = document.querySelector("#container-list");
 
+//Generate a container list for the detailed menu
 function renderContainerList(containers) {
   //Clear previously rendered containers
   containerList.innerHTML = "";
@@ -106,14 +107,7 @@ function renderContainerList(containers) {
     threeQuartersOption.selected = container.amount === "three-quarters";
 
     amountDropDownMenu.append(threeQuartersOption);
-    function getContainersBySpiceId(spiceId) {
-      const matchingContainers = containers.filter(
-        (container) => container.spiceId === spiceId,
-      );
-      return matchingContainers;
-    }
 
-    getContainersBySpiceId(1);
     const halfOption = document.createElement("option");
     halfOption.setAttribute("value", "half");
     halfOption.textContent = "Half";
@@ -291,3 +285,18 @@ closeButtonElement.addEventListener("click", () => {
   const spiceDetailsElement = document.querySelector("#spice-details");
   spiceDetailsElement.hidden = true;
 });
+
+//Generate spice rack
+const spiceRack = document.querySelector(".spice-rack");
+
+spiceRack.innerHTML = "";
+
+const shelfCapacity = 5;
+const numberOfShelves = Math.ceil(spices.length / shelfCapacity);
+
+for (let i = 0; i < numberOfShelves; i++) {
+  const shelfElement = document.createElement("div");
+  shelfElement.classList.add("shelf");
+
+  spiceRack.append(shelfElement);
+}
