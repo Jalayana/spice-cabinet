@@ -292,58 +292,67 @@ closeButtonElement.addEventListener("click", () => {
   spiceDetailsElement.hidden = true;
 });
 
-// Generate spice rack
-const spiceRack = document.querySelector(".spice-rack");
+//Generate spice rack
+function renderSpiceRack() {
+  const spiceRack = document.querySelector(".spice-rack");
 
-spiceRack.innerHTML = "";
+  spiceRack.innerHTML = "";
 
-const shelfCapacity = 5;
-const numberOfShelves = Math.ceil(spices.length / shelfCapacity);
+  const shelfCapacity = 5;
 
-for (let i = 0; i < numberOfShelves; i++) {
-  const shelfElement = document.createElement("div");
-  shelfElement.classList.add("shelf");
+  let numberOfShelves = Math.ceil(spices.length / shelfCapacity);
 
-  spiceRack.append(shelfElement);
+  if (numberOfShelves < 3) {
+    numberOfShelves = 3;
+  }
+
+  for (let i = 0; i < numberOfShelves; i++) {
+    const shelfElement = document.createElement("div");
+    shelfElement.classList.add("shelf");
+
+    spiceRack.append(shelfElement);
+  }
+
+  // Build spice button and assign them to shelves
+  const shelves = spiceRack.querySelectorAll(".shelf");
+
+  spices.forEach((spice, index) => {
+    const spiceButton = document.createElement("button");
+    spiceButton.classList.add("spice-item");
+    spiceButton.setAttribute("type", "button");
+    spiceButton.setAttribute("data-spice-id", spice.spiceId);
+
+    const spiceJar = document.createElement("span");
+    spiceJar.classList.add("spice-jar");
+
+    const jarLid = document.createElement("span");
+    jarLid.classList.add("jar-lid");
+    spiceJar.append(jarLid);
+
+    const jarBody = document.createElement("span");
+    jarBody.classList.add("jar-body");
+    const spiceContents = document.createElement("span");
+    spiceContents.classList.add("spice-contents");
+    jarBody.append(spiceContents);
+    const jarLabel = document.createElement("span");
+    jarLabel.classList.add("jar-label");
+    jarLabel.textContent = spice.name;
+    jarBody.append(jarLabel);
+
+    spiceJar.append(jarBody);
+
+    spiceButton.append(spiceJar);
+
+    const spiceName = document.createElement("span");
+    spiceName.classList.add("spice-name");
+    spiceName.textContent = spice.name;
+
+    spiceButton.append(spiceName);
+
+    const assignedShelf = Math.floor(index / shelfCapacity);
+
+    shelves[assignedShelf].append(spiceButton);
+  });
 }
 
-// Build spice button and assign them to shelves
-const shelves = spiceRack.querySelectorAll(".shelf");
-
-spices.forEach((spice, index) => {
-  const spiceButton = document.createElement("button");
-  spiceButton.classList.add("spice-item");
-  spiceButton.setAttribute("type", "button");
-  spiceButton.setAttribute("data-spice-id", spice.spiceId);
-
-  const spiceJar = document.createElement("span");
-  spiceJar.classList.add("spice-jar");
-
-  const jarLid = document.createElement("span");
-  jarLid.classList.add("jar-lid");
-  spiceJar.append(jarLid);
-
-  const jarBody = document.createElement("span");
-  jarBody.classList.add("jar-body");
-  const spiceContents = document.createElement("span");
-  spiceContents.classList.add("spice-contents");
-  jarBody.append(spiceContents);
-  const jarLabel = document.createElement("span");
-  jarLabel.classList.add("jar-label");
-  jarLabel.textContent = spice.name;
-  jarBody.append(jarLabel);
-
-  spiceJar.append(jarBody);
-
-  spiceButton.append(spiceJar);
-
-  const spiceName = document.createElement("span");
-  spiceName.classList.add("spice-name");
-  spiceName.textContent = spice.name;
-
-  spiceButton.append(spiceName);
-
-  const assignedShelf = Math.floor(index / shelfCapacity);
-
-  shelves[assignedShelf].append(spiceButton);
-});
+renderSpiceRack();
