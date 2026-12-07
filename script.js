@@ -59,6 +59,40 @@ function getContainersBySpiceId(spiceId) {
   return matchingContainers;
 }
 
+//Create amount dropdown menu
+function createAmountDropdown(dropdownId, selectedAmount) {
+  const amountDropDownMenu = document.createElement("select");
+  amountDropDownMenu.id = dropdownId;
+  amountDropDownMenu.classList.add("amount-drop-down");
+  const fullOption = document.createElement("option");
+  fullOption.setAttribute("value", "full");
+  fullOption.textContent = "Full";
+  fullOption.selected = selectedAmount === "full";
+  amountDropDownMenu.append(fullOption);
+  const threeQuartersOption = document.createElement("option");
+  threeQuartersOption.setAttribute("value", "three-quarters");
+  threeQuartersOption.textContent = "3/4";
+  threeQuartersOption.selected = selectedAmount === "three-quarters";
+  amountDropDownMenu.append(threeQuartersOption);
+  const halfOption = document.createElement("option");
+  halfOption.setAttribute("value", "half");
+  halfOption.textContent = "Half";
+  halfOption.selected = selectedAmount === "half";
+  amountDropDownMenu.append(halfOption);
+  const quarterOption = document.createElement("option");
+  quarterOption.setAttribute("value", "quarter");
+  quarterOption.textContent = "1/4";
+  quarterOption.selected = selectedAmount === "quarter";
+  amountDropDownMenu.append(quarterOption);
+  const emptyOption = document.createElement("option");
+  emptyOption.setAttribute("value", "empty");
+  emptyOption.textContent = "Empty";
+  emptyOption.selected = selectedAmount === "empty";
+  amountDropDownMenu.append(emptyOption);
+
+  return amountDropDownMenu;
+}
+
 const containerList = document.querySelector("#container-list");
 
 //Generate a container list for the detailed menu
@@ -96,44 +130,10 @@ function renderContainerList(containers) {
     amountLabel.textContent = "Amount Remaining: ";
     amountSection.append(amountLabel);
 
-    const amountDropDownMenu = document.createElement("select");
-    amountDropDownMenu.id = `amount-${container.containerId}`;
-    amountDropDownMenu.classList.add("amount-drop-down");
-
-    const fullOption = document.createElement("option");
-    fullOption.setAttribute("value", "full");
-    fullOption.textContent = "Full";
-    fullOption.selected = container.amount === "full";
-
-    amountDropDownMenu.append(fullOption);
-
-    const threeQuartersOption = document.createElement("option");
-    threeQuartersOption.setAttribute("value", "three-quarters");
-    threeQuartersOption.textContent = "3/4";
-    threeQuartersOption.selected = container.amount === "three-quarters";
-
-    amountDropDownMenu.append(threeQuartersOption);
-
-    const halfOption = document.createElement("option");
-    halfOption.setAttribute("value", "half");
-    halfOption.textContent = "Half";
-    halfOption.selected = container.amount === "half";
-
-    amountDropDownMenu.append(halfOption);
-
-    const quarterOption = document.createElement("option");
-    quarterOption.setAttribute("value", "quarter");
-    quarterOption.textContent = "1/4";
-    quarterOption.selected = container.amount === "quarter";
-
-    amountDropDownMenu.append(quarterOption);
-
-    const emptyOption = document.createElement("option");
-    emptyOption.setAttribute("value", "empty");
-    emptyOption.textContent = "Empty";
-    emptyOption.selected = container.amount === "empty";
-
-    amountDropDownMenu.append(emptyOption);
+    const amountDropDownMenu = createAmountDropdown(
+      `amount-${container.containerId}`,
+      container.amount,
+    );
 
     amountSection.append(amountDropDownMenu);
 
