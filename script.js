@@ -37,7 +37,7 @@ let containers = [
   },
   {
     containerId: 104,
-    spiceId: 1,
+    spiceId: 8,
     brand: "Walmart",
     amount: "three-quarters",
     firstReminderHandled: false,
@@ -281,6 +281,8 @@ containerList.addEventListener("click", (event) => {
 // Handle opening the spice details menu
 const spiceRackElement = document.querySelector(".spice-rack");
 
+let selectedSpiceId;
+
 spiceRackElement.addEventListener("click", (event) => {
   const clickedSpice = event.target.closest(".spice-item");
 
@@ -295,6 +297,8 @@ spiceRackElement.addEventListener("click", (event) => {
       const matchingSpiceContainers = getContainersBySpiceId(
         selectedSpice.spiceId,
       );
+
+      selectedSpiceId = selectedSpice.spiceId;
 
       const spiceDetailsElement = document.querySelector("#spice-details");
       spiceDetailsElement.hidden = false;
@@ -387,15 +391,16 @@ addSpiceDropdown.append(dropdown);
 
 //Handle Add a spice button
 const addSpiceBtn = document.querySelector("#add-spice-btn");
+const addSpiceSection = document.querySelector("#add-spice-form");
 const addSpiceForm = document.querySelector("#spice-form");
 
 addSpiceBtn.addEventListener("click", () => {
-  addSpiceForm.hidden = false;
+  addSpiceSection.hidden = false;
 });
 
 const cancelSpiceBtn = document.querySelector("#cancel-spice-btn");
 cancelSpiceBtn.addEventListener("click", () => {
-  addSpiceForm.hidden = true;
+  addSpiceSection.hidden = true;
 });
 
 //Handle add spice form submission
@@ -415,7 +420,7 @@ addSpiceForm.addEventListener("submit", (event) => {
   const amount = amountElement.value;
 
   const existingSpice = spices.find((spice) => {
-    return spiceName === spice.name.toLowerCase();
+    return spiceName.toLowerCase() === spice.name.toLowerCase();
   });
 
   let spiceId;
@@ -428,7 +433,29 @@ addSpiceForm.addEventListener("submit", (event) => {
 
     spices.push(newSpice);
     spiceId = newSpice.spiceId;
+    renderSpiceRack();
   } else {
     spiceId = existingSpice.spiceId;
   }
+
+  //Create new container objects
+
+  for (let i = 0; i < quantity; i++) {
+    const newContainer = {
+      containerId: generateUniqueId(),
+      spiceId: spiceId,
+      brand: spiceBrand,
+      amount: amount,
+      firstReminderHandled: false,
+    };
+
+    containers.push(newContainer);
+  }
+
+  if (selectedSpiceId === spiceId) {
+    const matchingContainers = getContainersBySpiceId(spiceId);
+    renderContainerList(matchingContainers);
+  }
+  addSpiceSection.hidden = true;
+  addSpiceForm.reset();
 });
