@@ -59,35 +59,41 @@ function getContainersBySpiceId(spiceId) {
   return matchingContainers;
 }
 
-//Create amount dropdown menu
+//Render amount dropdown menu
 function createAmountDropdown(dropdownId, selectedAmount) {
   const amountDropDownMenu = document.createElement("select");
   amountDropDownMenu.id = dropdownId;
   amountDropDownMenu.classList.add("amount-drop-down");
+
   const fullOption = document.createElement("option");
   fullOption.setAttribute("value", "full");
   fullOption.textContent = "Full";
   fullOption.selected = selectedAmount === "full";
   amountDropDownMenu.append(fullOption);
+
   const threeQuartersOption = document.createElement("option");
   threeQuartersOption.setAttribute("value", "three-quarters");
   threeQuartersOption.textContent = "3/4";
   threeQuartersOption.selected = selectedAmount === "three-quarters";
   amountDropDownMenu.append(threeQuartersOption);
+
   const halfOption = document.createElement("option");
   halfOption.setAttribute("value", "half");
   halfOption.textContent = "Half";
   halfOption.selected = selectedAmount === "half";
   amountDropDownMenu.append(halfOption);
+
   const quarterOption = document.createElement("option");
   quarterOption.setAttribute("value", "quarter");
   quarterOption.textContent = "1/4";
   quarterOption.selected = selectedAmount === "quarter";
   amountDropDownMenu.append(quarterOption);
+
   const emptyOption = document.createElement("option");
   emptyOption.setAttribute("value", "empty");
   emptyOption.textContent = "Empty";
   emptyOption.selected = selectedAmount === "empty";
+
   amountDropDownMenu.append(emptyOption);
 
   return amountDropDownMenu;
@@ -179,6 +185,23 @@ containerList.addEventListener("change", (event) => {
     }
   }
 });
+
+function generateUniqueSpiceId() {
+  let uniqueSpiceId = Math.floor(Math.random() * 500 + 1);
+  let existingSpiceIdCheck = spices.some((spice) => {
+    return uniqueSpiceId === spice.spiceId;
+  });
+
+  while (existingSpiceIdCheck) {
+    uniqueSpiceId = Math.floor(Math.random() * 500 + 1);
+
+    existingSpiceIdCheck = spices.some((spice) => {
+      return uniqueSpiceId === spice.spiceId;
+    });
+  }
+
+  return uniqueSpiceId;
+}
 
 function generateUniqueId() {
   let uniqueId = Math.floor(Math.random() * 1000 + 1);
@@ -356,3 +379,56 @@ function renderSpiceRack() {
 }
 
 renderSpiceRack();
+
+//Create amount dropdown for Add Spice form
+const addSpiceDropdown = document.querySelector("#amount-dropdown-container");
+const dropdown = createAmountDropdown("spice-amount", "full");
+addSpiceDropdown.append(dropdown);
+
+//Handle Add a spice button
+const addSpiceBtn = document.querySelector("#add-spice-btn");
+const addSpiceForm = document.querySelector("#spice-form");
+
+addSpiceBtn.addEventListener("click", () => {
+  addSpiceForm.hidden = false;
+});
+
+const cancelSpiceBtn = document.querySelector("#cancel-spice-btn");
+cancelSpiceBtn.addEventListener("click", () => {
+  addSpiceForm.hidden = true;
+});
+
+//Handle add spice form submission
+addSpiceForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const spiceNameElement = document.querySelector("#spice-name");
+  const spiceName = spiceNameElement.value;
+
+  const spiceBrandElement = document.querySelector("#spice-brand");
+  const spiceBrand = spiceBrandElement.value;
+
+  const quantityElement = document.querySelector("#quantity");
+  const quantity = Number(quantityElement.value);
+
+  const amountElement = document.querySelector("#spice-amount");
+  const amount = amountElement.value;
+
+  const existingSpice = spices.find((spice) => {
+    return spiceName === spice.name.toLowerCase();
+  });
+
+  let spiceId;
+
+  if (existingSpice === undefined) {
+    const newSpice = {
+      name: spiceName,
+      spiceId: generateUniqueSpiceId(),
+    };
+
+    spices.push(newSpice);
+    spiceId = newSpice.spiceId;
+  } else {
+    spiceId = existingSpice.spiceId;
+  }
+});
