@@ -401,6 +401,7 @@ addSpiceBtn.addEventListener("click", () => {
 const cancelSpiceBtn = document.querySelector("#cancel-spice-btn");
 cancelSpiceBtn.addEventListener("click", () => {
   addSpiceSection.hidden = true;
+  addSpiceForm.reset();
 });
 
 //Handle add spice form submission
