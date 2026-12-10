@@ -35,7 +35,9 @@
 
           <!--Wooden Spice Rack-->
           <div class="spice-rack-container">
-            <button type="button" id="add-spice-btn">+ Add Spice</button>
+            <button type="button" class="add-spice-btn" id="add-spice-btn">
+              + Add Spice
+            </button>
           </div>
           <div class="spice-rack"></div>
         </section>
@@ -52,36 +54,58 @@
 
           <div class="container-list" id="container-list"></div>
         </aside>
+      </div>
 
-        <!--Add spice form-->
+      <!--Add spice form-->
 
-        <section class="add-spice-form" id="add-spice-form" hidden>
+      <section class="add-spice-form" id="add-spice-form" hidden>
+        <div class="add-spice-card">
           <h2>Add a Spice</h2>
 
           <form id="spice-form">
-            <label for="spice-name"> Spice Name</label>
-            <input type="text" id="spice-name" required />
+            <div class="form-field">
+              <label for="spice-name"> Spice Name</label>
+              <input type="text" id="spice-name" required />
+            </div>
 
-            <label for="spice-brand">Brand</label>
-            <input type="text" id="spice-brand" required />
+            <div class="form-second-row">
+              <div class="form-field">
+                <label for="spice-brand">Brand</label>
+                <input type="text" id="spice-brand" required />
+              </div>
 
-            <label for="quantity"> Quantity</label>
-            <input
-              type="number"
-              id="quantity"
-              value="1"
-              min="1"
-              step="1"
-              required
-            />
+              <div class="form-field">
+                <label for="quantity"> Quantity</label>
+                <input
+                  type="number"
+                  id="quantity"
+                  value="1"
+                  min="1"
+                  step="1"
+                  required
+                />
+              </div>
 
-            <label for="spice-amount">Amount Remaining</label>
-            <div id="amount-dropdown-container"></div>
-            <button type="button" id="cancel-spice-btn">Cancel</button>
-            <button type="submit">Add Spice</button>
+              <div class="form-field">
+                <label for="spice-amount">Amount Remaining</label>
+                <div id="amount-dropdown-container"></div>
+              </div>
+            </div>
+            <div class="form-buttons">
+              <button
+                type="button"
+                class="form-btn form-cancel-btn"
+                id="cancel-spice-btn"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="form-btn form-submit-btn">
+                Add Spice
+              </button>
+            </div>
           </form>
-        </section>
-      </div>
+        </div>
+      </section>
       <!--Shopping List -->
       <section class="shopping-list" id="shopping-list">
         <h2>Shopping List</h2>
