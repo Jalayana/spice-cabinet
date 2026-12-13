@@ -1,55 +1,26 @@
-const spices = [
-  { name: "Paprika", spiceId: 1 },
-  { name: "Salt", spiceId: 2 },
-  { name: "Rosemary", spiceId: 3 },
-  { name: "Garlic Powder", spiceId: 4 },
-  { name: "Smoked Paprika", spiceId: 5 },
-  { name: "Pepper", spiceId: 7 },
-  { name: "Cumin", spiceId: 8 },
-  { name: "Adobo", spiceId: 9 },
-  { name: "Italian Seasonings", spiceId: 10 },
-  { name: "Seasoning Salt", spiceId: 11 },
-  { name: "Onion Powder", spiceId: 12 },
-  { name: "Lemon Pepper", spiceId: 13 },
-];
+let spices = [];
+let containers = [];
 
-let containers = [
-  {
-    containerId: 101,
-    spiceId: 1,
-    brand: "McCormick",
-    amount: "half",
-    firstReminderHandled: false,
-  },
-  {
-    containerId: 102,
-    spiceId: 2,
-    brand: "Dollar Tree",
-    amount: "full",
-    firstReminderHandled: false,
-  },
-  {
-    containerId: 103,
-    spiceId: 3,
-    brand: "McCormick",
-    amount: "half",
-    firstReminderHandled: false,
-  },
-  {
-    containerId: 104,
-    spiceId: 8,
-    brand: "Walmart",
-    amount: "three-quarters",
-    firstReminderHandled: false,
-  },
-  {
-    containerId: 105,
-    spiceId: 15,
-    brand: "Walmart",
-    amount: "empty",
-    firstReminderHandled: false,
-  },
-];
+//Retrieving previously saved data and updating spices and containers arrays
+const storedInventory = localStorage.getItem("inventory");
+const savedData = JSON.parse(storedInventory);
+
+if (savedData !== null) {
+  spices = savedData.spices;
+  containers = savedData.containers;
+}
+
+renderSpiceRack();
+
+//Saving data
+function saveInventory() {
+  const inventory = {
+    spices,
+    containers,
+  };
+
+  localStorage.setItem("inventory", JSON.stringify(inventory));
+}
 
 //Get all containers associated with the target spice ID
 function getContainersBySpiceId(spiceId) {
@@ -182,6 +153,7 @@ containerList.addEventListener("change", (event) => {
 
     if (containerToUpdate) {
       containerToUpdate.amount = event.target.value;
+      saveInventory();
     }
   }
 });
@@ -247,6 +219,7 @@ containerList.addEventListener("click", (event) => {
       const matchingSpiceContainers = getContainersBySpiceId(
         commonContainer.spiceId,
       );
+      saveInventory();
       renderContainerList(matchingSpiceContainers);
     }
   }
@@ -273,6 +246,16 @@ containerList.addEventListener("click", (event) => {
 
       const matchingSpiceContainers = getContainersBySpiceId(matchingSpiceId);
 
+      if (matchingSpiceContainers.length === 0) {
+        spices = spices.filter((spice) => {
+          return spice.spiceId !== matchingSpiceId;
+        });
+
+        selectedSpiceId = null;
+        spiceDetailsElement.hidden = true;
+      }
+      saveInventory();
+      renderSpiceRack();
       renderContainerList(matchingSpiceContainers);
     }
   }
@@ -282,6 +265,7 @@ containerList.addEventListener("click", (event) => {
 const spiceRackElement = document.querySelector(".spice-rack");
 
 let selectedSpiceId;
+const spiceDetailsElement = document.querySelector("#spice-details");
 
 spiceRackElement.addEventListener("click", (event) => {
   const clickedSpice = event.target.closest(".spice-item");
@@ -300,7 +284,6 @@ spiceRackElement.addEventListener("click", (event) => {
 
       selectedSpiceId = selectedSpice.spiceId;
 
-      const spiceDetailsElement = document.querySelector("#spice-details");
       spiceDetailsElement.hidden = false;
 
       const detailSpiceName = document.querySelector("#detail-spice-name");
@@ -315,7 +298,6 @@ spiceRackElement.addEventListener("click", (event) => {
 const closeButtonElement = document.querySelector("#close-details-btn");
 
 closeButtonElement.addEventListener("click", () => {
-  const spiceDetailsElement = document.querySelector("#spice-details");
   spiceDetailsElement.hidden = true;
 });
 
@@ -382,8 +364,6 @@ function renderSpiceRack() {
   });
 }
 
-renderSpiceRack();
-
 //Create amount dropdown for Add Spice form
 const addSpiceDropdown = document.querySelector("#amount-dropdown-container");
 const dropdown = createAmountDropdown("spice-amount", "full");
@@ -407,7 +387,6 @@ cancelSpiceBtn.addEventListener("click", () => {
 //Handle add spice form submission
 addSpiceForm.addEventListener("submit", (event) => {
   event.preventDefault();
-
   const spiceNameElement = document.querySelector("#spice-name");
   const spiceName = spiceNameElement.value;
 
@@ -434,13 +413,13 @@ addSpiceForm.addEventListener("submit", (event) => {
 
     spices.push(newSpice);
     spiceId = newSpice.spiceId;
+
     renderSpiceRack();
   } else {
     spiceId = existingSpice.spiceId;
   }
 
   //Create new container objects
-
   for (let i = 0; i < quantity; i++) {
     const newContainer = {
       containerId: generateUniqueId(),
@@ -453,6 +432,8 @@ addSpiceForm.addEventListener("submit", (event) => {
     containers.push(newContainer);
   }
 
+  saveInventory();
+
   if (selectedSpiceId === spiceId) {
     const matchingContainers = getContainersBySpiceId(spiceId);
     renderContainerList(matchingContainers);
@@ -460,3 +441,6 @@ addSpiceForm.addEventListener("submit", (event) => {
   addSpiceSection.hidden = true;
   addSpiceForm.reset();
 });
+
+console.log(containers);
+console.log(spices);
