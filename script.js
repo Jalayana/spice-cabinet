@@ -114,8 +114,27 @@ function renderContainerList(containers) {
 
     amountSection.append(amountDropDownMenu);
 
+    // Build expiration date section
+    const expirationDateSection = document.createElement("div");
+    expirationDateSection.classList.add("expiration-section");
+    const expirationDateLabel = document.createElement("label");
+    expirationDateLabel.setAttribute(
+      "for",
+      `expiration-${container.containerId}`,
+    );
+    expirationDateLabel.textContent = "Expiration Date: ";
+    expirationDateSection.append(expirationDateLabel);
+
+    const expirationDateInput = document.createElement("input");
+    expirationDateInput.classList.add("expiration-date");
+    expirationDateInput.type = "date";
+    expirationDateInput.id = `expiration-${container.containerId}`;
+    expirationDateInput.value = container.expirationDate;
+    expirationDateSection.append(expirationDateInput);
+
     containerDetails.append(topRow);
     containerDetails.append(amountSection);
+    containerDetails.append(expirationDateSection);
 
     const bottomRow = document.createElement("div");
     bottomRow.classList.add("bottom-row");
@@ -153,6 +172,26 @@ containerList.addEventListener("change", (event) => {
 
     if (containerToUpdate) {
       containerToUpdate.amount = event.target.value;
+      saveInventory();
+    }
+  }
+});
+
+//Handle Expiration Date change
+containerList.addEventListener("change", (event) => {
+  if (event.target.classList.contains("expiration-date")) {
+    const containerArticle = event.target.parentElement.parentElement;
+
+    const containerId = Number(
+      containerArticle.getAttribute("data-container-id"),
+    );
+
+    const containerToUpdate = containers.find((container) => {
+      return container.containerId === containerId;
+    });
+
+    if (containerToUpdate) {
+      containerToUpdate.expirationDate = event.target.value;
       saveInventory();
     }
   }
@@ -212,6 +251,7 @@ containerList.addEventListener("click", (event) => {
       newContainer.spiceId = commonContainer.spiceId;
       newContainer.brand = commonContainer.brand;
       newContainer.amount = "full";
+      newContainer.expirationDate = commonContainer.expirationDate;
       newContainer.firstReminderHandled = false;
 
       containers.push(newContainer);
@@ -402,6 +442,9 @@ addSpiceForm.addEventListener("submit", (event) => {
   const amountElement = document.querySelector("#spice-amount");
   const amount = amountElement.value;
 
+  const expirationDateElement = document.querySelector("#expiration-date");
+  const expirationDate = expirationDateElement.value;
+
   const existingSpice = spices.find((spice) => {
     return spiceName.toLowerCase() === spice.name.toLowerCase();
   });
@@ -429,6 +472,7 @@ addSpiceForm.addEventListener("submit", (event) => {
       spiceId: spiceId,
       brand: spiceBrand,
       amount: amount,
+      expirationDate: expirationDate,
       firstReminderHandled: false,
     };
 

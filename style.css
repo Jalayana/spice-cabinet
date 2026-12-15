@@ -11,7 +11,7 @@
   --jar-lid: #35312e;
   --dark-text: #3d342d;
   --white: #ffffff;
-  ---button-bkgrd: #f0d6b5;
+  --button-bkgrd: #f0d6b5;
 }
 
 body {
@@ -104,7 +104,7 @@ input,
 }
 
 .spice-item {
-  background-color: var(---button-bkgrd);
+  background-color: var(--button-bkgrd);
   border-radius: 5px;
 }
 
@@ -216,15 +216,24 @@ input,
   padding: 5px 0px;
 }
 
-.amount-section {
+.amount-section,
+.expiration-section {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
   margin-top: 15px;
 }
 
-.amount-section label {
+.amount-section {
+  gap: 10px;
+}
+
+.expiration-section {
+  gap: 5px;
+}
+
+.amount-section label,
+.expiration-section label {
   font-size: 14px;
   font-weight: 600;
   color: var(--dark-text);
@@ -352,6 +361,14 @@ input,
   display: grid;
   grid-template-columns: 40% 15% 40%;
   gap: 15px;
+}
+
+.expiration-field {
+  width: 50%;
+}
+
+input {
+  font-family: inherit;
 }
 
 .form-buttons {
