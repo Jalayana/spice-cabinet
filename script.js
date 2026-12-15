@@ -1,7 +1,7 @@
 let spices = [];
 let containers = [];
 
-//Retrieving previously saved data and updating spices and containers arrays
+//Retrieving previously saved inventory and updating spices and containers arrays
 const storedInventory = localStorage.getItem("inventory");
 const savedData = JSON.parse(storedInventory);
 
@@ -10,9 +10,9 @@ if (savedData !== null) {
   containers = savedData.containers;
 }
 
-renderSpiceRack();
+renderSpiceRack(spices);
 
-//Saving data
+//Saving the current inventory to localStorage
 function saveInventory() {
   const inventory = {
     spices,
@@ -30,7 +30,7 @@ function getContainersBySpiceId(spiceId) {
   return matchingContainers;
 }
 
-//Render amount dropdown menu
+//Create an amount dropdown menu
 function createAmountDropdown(dropdownId, selectedAmount) {
   const amountDropDownMenu = document.createElement("select");
   amountDropDownMenu.id = dropdownId;
@@ -72,7 +72,7 @@ function createAmountDropdown(dropdownId, selectedAmount) {
 
 const containerList = document.querySelector("#container-list");
 
-//Generate a container list for the detailed menu
+//Render the container list for the detailed menu
 function renderContainerList(containers) {
   //Clear previously rendered containers
   containerList.innerHTML = "";
@@ -138,7 +138,7 @@ function renderContainerList(containers) {
   });
 }
 
-//Handle drop-down menu change
+//Handle amount drop-down menu change
 containerList.addEventListener("change", (event) => {
   if (event.target.classList.contains("amount-drop-down")) {
     const containerArticle = event.target.parentElement.parentElement;
@@ -193,7 +193,7 @@ function generateUniqueId() {
   return uniqueId;
 }
 
-//Handle add new container button
+//Handle Add Another button
 containerList.addEventListener("click", (event) => {
   if (event.target.classList.contains("add-container-btn")) {
     const articleElement = event.target.parentElement.parentElement;
@@ -225,6 +225,7 @@ containerList.addEventListener("click", (event) => {
   }
 });
 
+//Handle the Remove button
 containerList.addEventListener("click", (event) => {
   if (event.target.classList.contains("remove-container-btn")) {
     const articleElement = event.target.parentElement.parentElement;
@@ -246,6 +247,7 @@ containerList.addEventListener("click", (event) => {
 
       const matchingSpiceContainers = getContainersBySpiceId(matchingSpiceId);
 
+      //Check if there are any containers left of a particular spice
       if (matchingSpiceContainers.length === 0) {
         spices = spices.filter((spice) => {
           return spice.spiceId !== matchingSpiceId;
@@ -255,7 +257,7 @@ containerList.addEventListener("click", (event) => {
         spiceDetailsElement.hidden = true;
       }
       saveInventory();
-      renderSpiceRack();
+      renderSpiceRack(spices);
       renderContainerList(matchingSpiceContainers);
     }
   }
@@ -299,17 +301,18 @@ const closeButtonElement = document.querySelector("#close-details-btn");
 
 closeButtonElement.addEventListener("click", () => {
   spiceDetailsElement.hidden = true;
+  selectedSpiceId = null;
 });
 
-//Generate spice rack
-function renderSpiceRack() {
+//Render spice rack
+function renderSpiceRack(spicesToDisplay) {
   const spiceRack = document.querySelector(".spice-rack");
 
   spiceRack.innerHTML = "";
 
   const shelfCapacity = 5;
 
-  let numberOfShelves = Math.ceil(spices.length / shelfCapacity);
+  let numberOfShelves = Math.ceil(spicesToDisplay.length / shelfCapacity);
 
   if (numberOfShelves < 3) {
     numberOfShelves = 3;
@@ -322,10 +325,10 @@ function renderSpiceRack() {
     spiceRack.append(shelfElement);
   }
 
-  // Build spice button and assign them to shelves
+  // Create spice buttons and assign them to shelves
   const shelves = spiceRack.querySelectorAll(".shelf");
 
-  spices.forEach((spice, index) => {
+  spicesToDisplay.forEach((spice, index) => {
     const spiceButton = document.createElement("button");
     spiceButton.classList.add("spice-item");
     spiceButton.setAttribute("type", "button");
@@ -369,7 +372,7 @@ const addSpiceDropdown = document.querySelector("#amount-dropdown-container");
 const dropdown = createAmountDropdown("spice-amount", "full");
 addSpiceDropdown.append(dropdown);
 
-//Handle Add a spice button
+//Handle Add Spice button
 const addSpiceBtn = document.querySelector("#add-spice-btn");
 const addSpiceSection = document.querySelector("#add-spice-form");
 const addSpiceForm = document.querySelector("#spice-form");
@@ -414,7 +417,7 @@ addSpiceForm.addEventListener("submit", (event) => {
     spices.push(newSpice);
     spiceId = newSpice.spiceId;
 
-    renderSpiceRack();
+    renderSpiceRack(spices);
   } else {
     spiceId = existingSpice.spiceId;
   }
@@ -442,5 +445,36 @@ addSpiceForm.addEventListener("submit", (event) => {
   addSpiceForm.reset();
 });
 
-console.log(containers);
-console.log(spices);
+const notFoundMessage = document.querySelector("#no-spices-message");
+
+//Filters spices by name and renders matching results
+function searchSpices(query) {
+  query = query.toLowerCase().trim();
+
+  const matchingSpice = spices.filter((spice) => {
+    return spice.name.toLowerCase().includes(query);
+  });
+
+  if (matchingSpice.length === 0) {
+    notFoundMessage.hidden = false;
+  } else {
+    notFoundMessage.hidden = true;
+  }
+  renderSpiceRack(matchingSpice);
+}
+
+//Build live spice search
+const searchInputElement = document.querySelector("#spice-search");
+
+searchInputElement.addEventListener("input", () => {
+  searchSpices(searchInputElement.value);
+});
+
+// Handle search form submission
+const spiceSearchForm = document.querySelector("#spice-search-form");
+
+spiceSearchForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  searchSpices(searchInputElement.value);
+});

@@ -24,13 +24,19 @@
         <section class="inventory">
           <div class="inventory-header">
             <h2>My Spice Cabinet</h2>
-            <input
-              type="search"
-              placeholder="Whatcha looking for?"
-              id="spice-search"
-            />
 
-            <button id="search-spice-btn">Search</button>
+            <form id="spice-search-form">
+              <p id="no-spices-message" hidden>
+                Oops, looks like you don't have that spice!
+              </p>
+              <input
+                type="search"
+                placeholder="Whatcha looking for?"
+                id="spice-search"
+              />
+
+              <button type="submit" id="search-spice-btn">Search</button>
+            </form>
           </div>
 
           <!--Wooden Spice Rack-->
